@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biaya Jasa Desain — SALASATUN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tema.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gaya.css">
+</head>
+<body class="font-sans antialiased selection:bg-oak selection:text-white min-h-screen flex flex-col">
+
+    <!-- Menu atas (samakan di semua halaman) -->
+    <header class="sticky top-0 z-40 bg-offwhite/90 backdrop-blur-md border-b border-sand/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="index.html" aria-label="SALASATUN, ke halaman utama" class="flex items-center gap-2.5 text-left group">
+                <div class="w-9 h-9 rounded-xl bg-matte text-offwhite flex items-center justify-center transition-transform group-hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5M9 21v-6a1 1 0 011-1h4a1 1 0 011 1v6"/>
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="block font-serif text-xl font-semibold leading-none tracking-tight text-matte">SALASATUN</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-muted mt-0.5">Desain Interior & Eksterior</span>
+                </div>
+            </a>
+            <nav class="flex items-center bg-beige p-1 rounded-full border border-sand/80">
+                <a href="index.html" class="px-2.5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-muted hover:text-matte">Portofolio</a>
+                <a href="biaya.html" aria-current="page" class="px-2.5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-matte text-offwhite shadow-sm">Biaya Desain</a>
+                <a href="kalkulator.html" class="px-2.5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-muted hover:text-matte">Biaya Bangun</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="text-center mb-10">
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-matte mb-3">Biaya Jasa Desain</h1>
+            <p class="text-muted text-sm sm:text-base max-w-xl mx-auto">Pilih paket, isi ukuran lahan dan kebutuhan ruang, lalu lihat perkiraan biayanya. Harga ini untuk jasa desain, belum termasuk biaya bangun.</p>
+        </div>
+
+        <!-- Kartu paket dibuat oleh JavaScript dari PAKET -->
+        <div id="daftar-paket" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10"></div>
+
+        <!-- Bangun baru atau renovasi -->
+        <fieldset class="max-w-xl mx-auto mb-8">
+            <legend class="block w-full text-center text-sm font-medium text-matte mb-2">Apa rencana Anda?</legend>
+            <div class="grid grid-cols-2 gap-2">
+                <div><input type="radio" name="mode" id="mode_baru" value="baru" class="sr-only pill-input" onchange="hitung()" checked><label for="mode_baru" class="pill-label flex items-center justify-center text-center px-3 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Bangun di lahan baru</label></div>
+                <div><input type="radio" name="mode" id="mode_reno" value="reno" class="sr-only pill-input" onchange="hitung()"><label for="mode_reno" class="pill-label flex items-center justify-center text-center px-3 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Renovasi / sisa lahan</label></div>
+            </div>
+        </fieldset>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div class="space-y-6">
+                <!-- Lahan (disembunyikan untuk paket Interior di lahan baru) -->
+                <div id="bagian-lahan" class="bg-white rounded-3xl border border-sand/80 p-6 sm:p-8 shadow-sm space-y-5">
+                    <h2 class="font-semibold text-matte text-base sm:text-lg" id="judul-lahan">Ukuran lahan</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="lebar" class="block text-sm font-medium text-matte mb-1.5">Lebar (m)</label>
+                            <input id="lebar" type="number" min="1" step="0.1" placeholder="Misal: 8" oninput="hitung()" class="w-full px-4 py-3 rounded-xl bg-offwhite border border-sand focus:border-oak focus:bg-white focus:outline-none focus:ring-2 focus:ring-oak/20 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="panjang" class="block text-sm font-medium text-matte mb-1.5">Panjang (m)</label>
+                            <input id="panjang" type="number" min="1" step="0.1" placeholder="Misal: 15" oninput="hitung()" class="w-full px-4 py-3 rounded-xl bg-offwhite border border-sand focus:border-oak focus:bg-white focus:outline-none focus:ring-2 focus:ring-oak/20 text-sm transition-all">
+                        </div>
+                    </div>
+                <fieldset class="khusus-baru">
+                    <legend class="block text-sm font-medium text-matte mb-2">Jumlah lantai</legend>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><input type="radio" name="lantai" id="lantai_1" value="1" class="sr-only pill-input" onchange="hitung()" checked><label for="lantai_1" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">1 lantai</label></div>
+                        <div><input type="radio" name="lantai" id="lantai_2" value="2" class="sr-only pill-input" onchange="hitung()"><label for="lantai_2" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">2 lantai</label></div>
+                    </div>
+                </fieldset>
+                <fieldset class="khusus-baru">
+                    <legend class="block text-sm font-medium text-matte mb-2">Carport</legend>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><input type="radio" name="carport" id="carport_tidak" value="tidak" class="sr-only pill-input" onchange="hitung()" checked><label for="carport_tidak" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Tidak ada</label></div>
+                        <div><input type="radio" name="carport" id="carport_single" value="single" class="sr-only pill-input" onchange="hitung()"><label for="carport_single" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Single</label></div>
+                        <div><input type="radio" name="carport" id="carport_double" value="double" class="sr-only pill-input" onchange="hitung()"><label for="carport_double" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Double</label></div>
+                    </div>
+                    <p id="info-double" class="text-xs text-muted mt-2" hidden>Carport double butuh lebar lahan minimal 6 m.</p>
+                </fieldset>
+                <fieldset class="khusus-baru">
+                    <legend class="block text-sm font-medium text-matte mb-2">Ruang terbuka minimal</legend>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><input type="radio" name="terbuka" id="terbuka_20" value="20" class="sr-only pill-input" onchange="hitung()" checked><label for="terbuka_20" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">20%</label></div>
+                        <div><input type="radio" name="terbuka" id="terbuka_25" value="25" class="sr-only pill-input" onchange="hitung()"><label for="terbuka_25" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">25%</label></div>
+                        <div><input type="radio" name="terbuka" id="terbuka_30" value="30" class="sr-only pill-input" onchange="hitung()"><label for="terbuka_30" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">30%</label></div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="block text-sm font-medium text-matte mb-2">Sisa lahan dijadikan</legend>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><input type="radio" name="taman" id="taman_ya" value="ya" class="sr-only pill-input" onchange="hitung()" checked><label for="taman_ya" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Dengan taman</label></div>
+                        <div><input type="radio" name="taman" id="taman_tidak" value="tidak" class="sr-only pill-input" onchange="hitung()"><label for="taman_tidak" class="pill-label flex items-center justify-center text-center px-2 py-3 rounded-xl border border-sand bg-offwhite text-xs sm:text-sm font-medium cursor-pointer transition-all hover:border-oak">Tanpa taman</label></div>
+                    </div>
+                </fieldset>
+
+                    <!-- Ukur area dari foto denah. Gambar hanya dibuka di perangkat client. -->
+                    <div id="bagian-denah" class="border-t border-beige pt-5" hidden>
+                        <label for="denah" class="block text-sm font-medium text-matte mb-1">Punya denah? Ukur dari sini <span class="text-muted font-normal">(opsional)</span></label>
+                        <p class="text-xs text-muted mb-3">Pakai foto atau screenshot denah yang diambil lurus dari atas. Gambar tidak tersimpan di web ini.</p>
+                        <input id="denah" type="file" accept="image/*" onchange="bukaDenah(this.files[0])" class="block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-beige file:px-4 file:py-2.5 file:text-xs file:font-medium file:text-matte">
+                        <p id="langkah-denah" aria-live="polite" class="text-sm font-medium text-matte mt-4"></p>
+                        <div id="skala-denah" class="flex gap-2 mt-2" style="display:none">
+                            <input id="panjang-dinding" type="number" min="0.1" step="0.1" placeholder="Misal: 3" aria-label="Panjang dinding dalam meter" class="w-full px-4 py-3 rounded-xl bg-offwhite border border-sand focus:border-oak focus:bg-white focus:outline-none focus:ring-2 focus:ring-oak/20 text-sm transition-all">
+                            <button type="button" onclick="simpanSkala()" class="shrink-0 px-5 rounded-xl bg-matte text-offwhite text-sm font-medium">Lanjut</button>
+                        </div>
+                        <canvas id="kanvas-denah" onclick="ketukDenah(event)" class="w-full mt-3 rounded-xl border border-sand cursor-crosshair" hidden></canvas>
+                        <button type="button" id="ulang-denah" onclick="mulaiUkur()" class="mt-2 text-xs font-medium text-oakDark" hidden>Ulangi pengukuran</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-sand/80 p-6 sm:p-8 shadow-sm">
+                    <h2 id="judul-ruang" class="font-semibold text-matte text-base sm:text-lg">Kebutuhan ruang</h2>
+                    <p class="text-xs text-muted mt-1 mb-4">Tambahkan ruang yang Anda perlukan. Ukurannya mengikuti luas lahan.</p>
+                    <div id="daftar-ruang" class="divide-y divide-beige"></div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Pola lahan: digambar sesuai perbandingan lebar dan panjang lahan -->
+                <div id="bagian-pola" class="bg-white rounded-3xl border border-sand/80 p-6 sm:p-8 shadow-sm">
+                    <h2 class="font-serif text-2xl font-semibold text-matte">Pola Lahan SALASATUN</h2>
+                    <p id="teks-pola" class="text-sm text-muted mt-1 mb-5"></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+                        <div id="pola"></div>
+                        <div id="keterangan-pola" class="space-y-3 text-sm"></div>
+                    </div>
+                    <p class="text-xs text-muted mt-4">Digambar sesuai perbandingan lahan. Ini gambaran pembagian luas, bukan denah.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-sand/80 p-6 sm:p-8 shadow-sm">
+                    <div id="hasil" aria-live="polite" class="rounded-2xl bg-beige p-5 text-sm text-matte leading-relaxed"></div>
+                    <label for="budget" class="block text-sm font-medium text-matte mt-5 mb-1.5">Punya budget sendiri? <span class="text-muted font-normal">(opsional)</span></label>
+                    <input id="budget" type="text" inputmode="numeric" placeholder="Misal: 5.000.000" oninput="rapikanBudget(); hitung()" class="w-full px-4 py-3 rounded-xl bg-offwhite border border-sand focus:border-oak focus:bg-white focus:outline-none focus:ring-2 focus:ring-oak/20 text-sm transition-all">
+                    <label for="nama" class="block text-sm font-medium text-matte mt-4 mb-1.5">Nama Anda <span class="text-muted font-normal">(opsional)</span></label>
+                    <input id="nama" type="text" autocomplete="name" placeholder="Supaya kami tahu menyapa siapa" class="w-full px-4 py-3 rounded-xl bg-offwhite border border-sand focus:border-oak focus:bg-white focus:outline-none focus:ring-2 focus:ring-oak/20 text-sm transition-all">
+
+                    <div class="border-t border-beige mt-6 pt-5">
+                        <h2 class="font-serif text-2xl font-semibold text-matte">Ngobrol langsung dengan desainernya</h2>
+                        <p class="text-sm text-muted mt-1 mb-4">Angka di atas baru titik awal. Cahaya, angin, dan kebiasaan keluarga Anda baru terbaca saat ngobrol. Pilih yang ingin ditanyakan:</p>
+                        <div id="daftar-tanya" class="space-y-2"></div>
+                        <button type="button" onclick="kirim()" class="mt-3 w-full bg-matte hover:bg-oakDark text-offwhite px-6 py-3.5 rounded-xl text-sm font-medium transition-all">Kirim hasil ini ke desainer</button>
+                    </div>
+                    <p class="text-xs text-muted mt-4">Perkiraan awal. Luas dan harga akhir disepakati setelah konsultasi, termasuk pengecekan aturan bangunan setempat.</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-center mt-8 text-sm text-muted">Ingin tahu biaya membangunnya? <a href="kalkulator.html" class="font-medium text-oakDark hover:text-matte">Buka Estimasi Biaya Bangun &rarr;</a></p>
+    </main>
+
+    <!-- Bar kontak di HP, muncul setelah ada hasil -->
+    <div id="bar-kontak" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-matte text-offwhite px-4 py-3 items-center justify-between gap-3" style="display:none">
+        <span class="text-xs leading-tight">Perkiraan desain<strong id="bar-harga" class="block text-base"></strong></span>
+        <button type="button" onclick="kirim()" class="shrink-0 bg-oak px-5 py-2.5 rounded-full text-sm font-medium text-white">Chat desainer</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pb-28 lg:pb-8 border-t border-sand/60 bg-offwhite py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="text-center sm:text-left space-y-1">
+                <p>&copy; 2026 <strong class="text-matte font-medium">SALASATUN</strong> — Studio Desain Interior & Eksterior.</p>
+                <p>Jln. Kedawung 8C No. 2, Malang, Jawa Timur</p>
+                <p>WhatsApp: <a href="https://wa.me/6281230110082" target="_blank" rel="noopener noreferrer" class="font-medium text-matte hover:text-oakDark">0812-3011-0082</a></p>
+            </div>
+            <p>Modern Tropical &bull; Japandi Minimalis &bull; Renovasi</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== UBAH HARGA, ISI PAKET, DAN STANDAR RUANG DI SINI =====
+        const NOMOR_WA = '6281230110082';
+        const REVISI = '2 kali revisi';
+        const DURASI = '1–2 bulan, tergantung luas';
+
+        const PAKET = [
+            {
+                id: 'eksterior', nama: 'Eksterior', harga: 75000,
+                isi: ['Denah tata ruang', 'Gambar tampak', '3D eksterior', 'Gambar kerja (DED)', 'RAB']
+            },
+            {
+                id: 'interior', nama: 'Interior', harga: 35000, minimum: 1300000,
+                isi: ['Layout furnitur', '3D interior', 'Konsep warna dan material']
+            },
+            {
+                id: 'lengkap', nama: 'Full DED + 3D Interior', harga: 87500,
+                isi: ['Semua isi paket Eksterior, termasuk DED dan RAB', 'Semua isi paket Interior']
+            }
+        ];
+
+        // Ukuran [lebar, panjang] dalam meter untuk lahan: kecil, sedang, besar
+        const BATAS_LAHAN = [72, 120]; // kecil sampai 72 m², sedang sampai 120 m²
+        const RUANG = [
+            { nama: 'Kamar tidur utama', ukuran: [[3, 3], [3, 3.5], [3.5, 4]] },
+            { nama: 'Kamar tidur', ukuran: [[2.5, 3], [3, 3], [3, 3.5]] },
+            { nama: 'Kamar mandi', ukuran: [[1.5, 1.5], [1.5, 2], [2, 2]] },
+            { nama: 'Ruang tamu', ukuran: [[2.5, 2.5], [3, 3], [3, 4]] },
+            { nama: 'Ruang keluarga', ukuran: [[2.5, 3], [3, 4], [4, 4]] },
+            { nama: 'Ruang makan', ukuran: [[2, 2.5], [2.5, 3], [3, 3]] },
+            { nama: 'Dapur', ukuran: [[2, 2], [2, 3], [3, 3]] },
+            { nama: 'Mushola', ukuran: [[1.5, 2], [2, 2], [2, 3]] },
+            { nama: 'Ruang kerja', ukuran: [[2, 2.5], [2.5, 3], [3, 3]] },
+            { nama: 'Laundry / jemur', ukuran: [[1.5, 1.5], [1.5, 2], [2, 2]] },
+            { nama: 'Gudang', ukuran: [[1.5, 1.5], [1.5, 2], [2, 2]] }
+        ].map(r => ({ ...r, jumlah: 0 }));
+        const CARPORT = {
+            tidak: [[0, 0], [0, 0], [0, 0]],
+            single: [[3, 4], [3, 5], [3, 5.5]],
+            double: [[5, 4], [5.5, 5], [6, 5.5]]
+        };
+        const LEBAR_DOUBLE = 6;  // lebar lahan minimal untuk carport double
+        const TANGGA = [[2, 2], [2, 3], [2, 3]]; // hanya untuk 2 lantai
+        const SIRKULASI = 0.20;  // tambahan untuk koridor dan dinding
+        // Pertanyaan cepat yang tampil sebagai tombol
+        const TANYA = {
+            baru: ['Apakah ruangnya bisa dibuat lebih lega?', 'Bisa disesuaikan dengan budget saya?', 'Apa yang perlu saya siapkan dulu?'],
+            reno: ['Area ini paling cocok dijadikan apa?', 'Bisa disesuaikan dengan budget saya?', 'Boleh saya kirim foto kondisinya sekarang?']
+        };
+        // ============================================================
+
+        let pilihan = 'lengkap';
+        const ambil = id => document.getElementById(id);
+        const terpilih = nama => document.querySelector(`input[name="${nama}"]:checked`).value;
+        const rupiah = angka => 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+        const m2 = angka => angka.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' m²';
+        const dimensi = ([a, b]) => `${a.toLocaleString('id-ID')} × ${b.toLocaleString('id-ID')} m`;
+        const luasDari = ([a, b]) => a * b;
+        const paketAktif = () => PAKET.find(p => p.id === pilihan);
+        const totalBiaya = (p, luas) => Math.max(p.harga * luas, p.minimum || 0);
+        const nilaiBudget = () => Number(ambil('budget').value.replace(/\D/g, ''));
+
+        function tampilkanPaket() {
+            ambil('daftar-paket').innerHTML = PAKET.map(p => {
+                const aktif = p.id === pilihan;
+                return `
+                <button type="button" onclick="pilih('${p.id}')" aria-pressed="${aktif}" class="text-left flex flex-col rounded-3xl border-2 bg-white p-6 sm:p-8 shadow-sm transition-all ${aktif ? 'border-matte' : 'border-sand hover:border-oak'}">
+                    <span class="font-serif text-2xl font-semibold text-matte">${p.nama}</span>
+                    <span class="mt-2 mb-4"><strong class="text-xl">${rupiah(p.harga)}</strong> <span class="text-sm text-muted">/ m²</span>${p.minimum ? `<span class="block text-xs text-muted mt-1">Minimum ${rupiah(p.minimum)} per proyek</span>` : ''}</span>
+                    <span class="flex-grow space-y-2 text-sm text-muted">
+                        ${[...p.isi, REVISI].map(x => `<span class="block">✓ ${x}</span>`).join('')}
+                    </span>
+                    <span class="mt-6 text-sm font-medium ${aktif ? 'text-matte' : 'text-oakDark'}">${aktif ? '● Dipilih' : 'Pilih paket ini'}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function pilih(id) {
+            pilihan = id;
+            tampilkanPaket();
+            document.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+            hitung();
+        }
+
+        function tampilkanRuang() {
+            const tombol = 'w-9 h-9 rounded-full border border-sand bg-offwhite hover:border-oak text-lg leading-none';
+            ambil('daftar-ruang').innerHTML = RUANG.map((r, i) => `
+                <div class="flex items-center justify-between gap-3 py-2.5">
+                    <span class="text-sm text-matte">${r.nama} <span id="ukuran-${i}" class="text-xs text-muted whitespace-nowrap"></span></span>
+                    <span class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="ubahRuang(${i}, -1)" aria-label="Kurangi ${r.nama}" class="${tombol}">−</button>
+                        <span id="jumlah-${i}" aria-live="polite" class="w-5 text-center text-sm font-medium">${r.jumlah}</span>
+                        <button type="button" onclick="ubahRuang(${i}, 1)" aria-label="Tambah ${r.nama}" class="${tombol}">+</button>
+                    </span>
+                </div>`).join('');
+        }
+
+        function ubahRuang(i, arah) {
+            RUANG[i].jumlah = Math.min(10, Math.max(0, RUANG[i].jumlah + arah));
+            ambil('jumlah-' + i).textContent = RUANG[i].jumlah;
+            hitung();
+        }
+
+        // Ubah 5000000 menjadi 5.000.000 saat diketik
+        function rapikanBudget() {
+            const angka = nilaiBudget();
+            ambil('budget').value = angka ? angka.toLocaleString('id-ID') : '';
+        }
+
+        // Semua hitungan luas ada di sini
+        function hitungLuas() {
+            const reno = terpilih('mode') === 'reno';
+            const interior = pilihan === 'interior' && !reno;
+            const lebar = Number(ambil('lebar').value), panjang = Number(ambil('panjang').value);
+            const adaLahan = lebar > 0 && panjang > 0;
+            const lahan = adaLahan ? lebar * panjang : 0;
+            // 0 = kecil, 1 = sedang, 2 = besar. Paket Interior memakai ukuran sedang.
+            const kelas = interior ? 1 : lahan <= BATAS_LAHAN[0] ? 0 : lahan <= BATAS_LAHAN[1] ? 1 : 2;
+            const ruang = RUANG.reduce((jumlah, r) => jumlah + luasDari(r.ukuran[kelas]) * r.jumlah, 0);
+            // Renovasi: yang dihitung adalah luas area yang diubah
+            if (reno) return {
+                reno, kelas, lebar, panjang, adaLahan, lahan, ruang, lantai: 1, persen: 0, carport: [0, 0], luasCarport: 0,
+                dasar: ruang, terbuka: Math.max(0, lahan - ruang), kurang: ruang - lahan, total: lahan, siap: adaLahan
+            };
+            if (interior) return { interior, kelas, ruang, total: Math.ceil(ruang), siap: ruang > 0 };
+
+            const lantai = Number(terpilih('lantai'));
+            const persen = Number(terpilih('terbuka'));
+            const standar = CARPORT[terpilih('carport')][kelas];
+            // Carport tidak boleh lebih besar dari lahannya
+            const carport = adaLahan ? [Math.min(standar[0], lebar), Math.min(standar[1], panjang)] : standar;
+            const luasCarport = luasDari(carport);
+            const hunian = ruang > 0 ? (ruang + (lantai > 1 ? luasDari(TANGGA[kelas]) : 0)) * (1 + SIRKULASI) : 0;
+            const dasar = hunian / lantai;                                   // hunian di lantai dasar
+            const tersedia = lahan * (1 - persen / 100) - luasCarport;       // jatah hunian di lantai dasar
+            return {
+                kelas, lebar, panjang, adaLahan, lahan, lantai, persen, carport, luasCarport, ruang, hunian, dasar, tersedia,
+                terbuka: Math.max(0, lahan - luasCarport - dasar),
+                kurang: dasar - tersedia,                                    // lebih dari 0 = tidak muat
+                total: Math.ceil(hunian + luasCarport),
+                siap: adaLahan && ruang > 0
+            };
+        }
+
+        // Gambar lahan sesuai perbandingan aslinya, jalan ada di bawah
+        function tampilkanPola(h) {
+            if (!h.adaLahan) {
+                ambil('pola').innerHTML = '<p class="rounded-2xl border border-dashed border-sand p-8 text-center text-sm text-muted">Isi lebar dan panjang untuk melihat polanya.</p>';
+                ambil('keterangan-pola').innerHTML = '';
+                return;
+            }
+            const taman = terpilih('taman') === 'ya';
+            const warna = { terbuka: taman ? '#8A9A78' : '#CFC8BC', hunian: '#1F1E1C', carport: '#9C7A54' };
+            const L = h.lebar, P = h.panjang, [cl, cp] = h.carport;
+            const kotak = (x, y, w, t, c) => w > 0 && t > 0 ? `<rect x="${x}" y="${y}" width="${w}" height="${t}" fill="${c}"/>` : '';
+
+            // Hunian di belakang carport. Kalau penuh, sisanya mengisi samping carport.
+            const belakang = P - cp;
+            const lebarHunian = h.dasar / 3 < L && belakang >= 3 ? h.dasar / 3 : L;
+            const dalam = Math.min(belakang, h.dasar / lebarHunian);
+            const lebih = Math.max(0, h.dasar - L * belakang);
+            const samping = lebih > 0 && L > cl ? Math.min(cp, lebih / (L - cl)) : 0;
+            const depan = cp > 0 ? 0 : Math.max(0, P - dalam) * 0.4; // halaman depan kalau tanpa carport
+
+            const u = Math.max(L, P) * 0.07; // ukuran tulisan
+            ambil('pola').innerHTML = `<svg viewBox="${-u * 3} ${-u * 1.8} ${L + u * 6} ${P + u * 3.8}" role="img" aria-label="Pola lahan ${dimensi([L, P])}" class="w-full h-72">
+                ${kotak(0, 0, L, P, warna.terbuka)}
+                ${kotak(0, P - cp - depan - dalam, lebarHunian, dalam, warna.hunian)}
+                ${kotak(cl, P - cp, L - cl, samping, warna.hunian)}
+                ${kotak(0, P - cp, cl, cp, warna.carport)}
+                <g font-size="${u}" fill="#6B665F" text-anchor="middle">
+                    <text x="${L / 2}" y="${-u * 0.6}">${L.toLocaleString('id-ID')} m</text>
+                    <text transform="translate(${-u * 0.6} ${P / 2}) rotate(-90)">${P.toLocaleString('id-ID')} m</text>
+                    ${h.reno ? '' : `<text x="${L / 2}" y="${P + u * 1.3}">Jalan</text>`}
+                </g></svg>`;
+
+            const baris = (c, nama, nilai) => `<div class="flex items-center gap-3"><span class="w-6 h-6 rounded shrink-0" style="background:${c}"></span><span class="text-matte">${nama}<span class="block text-xs text-muted">${nilai}</span></span></div>`;
+            ambil('keterangan-pola').innerHTML =
+                baris(warna.hunian, h.reno ? 'Ruang baru' : 'Hunian lantai dasar', h.dasar ? m2(h.dasar) : 'Belum diisi') +
+                (h.luasCarport ? baris(warna.carport, 'Carport', `${dimensi(h.carport)} (${m2(h.luasCarport)})`) : '') +
+                baris(warna.terbuka, (h.reno ? 'Sisa area ' : 'Ruang terbuka ') + (taman ? 'dengan taman' : 'tanpa taman'), `${m2(h.terbuka)} (${Math.round(h.terbuka / h.lahan * 100)}%)`);
+        }
+
+        // Untuk renovasi: apakah sisi ruang masuk ke sisi area (boleh diputar)
+        function muatDiArea(r, h) {
+            if (!h.reno || !h.adaLahan) return true;
+            const [a, b] = r.ukuran[h.kelas];
+            return (a <= h.lebar && b <= h.panjang) || (b <= h.lebar && a <= h.panjang);
+        }
+
+        function pesanLahan(h) {
+            if (h.interior) return '';
+            if (h.reno) {
+                const sempit = RUANG.filter(r => r.jumlah && !muatDiArea(r, h)).map(r => r.nama);
+                if (sempit.length) return `<p class="mt-3 font-medium text-red-800">${sempit.join(', ')} tidak muat di area ini. Coba ruang yang lebih kecil.</p>`;
+                if (h.kurang > 0.05) return `<p class="mt-3 font-medium text-red-800">Ruang yang dipilih melebihi area sekitar ${m2(h.kurang)}. Coba kurangi ruang.</p>`;
+                return `<p class="mt-3 font-medium">${h.ruang ? '✓ Ruang yang dipilih muat di area ini.' : 'Belum tahu mau jadi apa? Tidak masalah, bisa kita bahas bersama.'}</p>`;
+            }
+            if (h.kurang > 0.05) {
+                const saran = h.lantai === 1 ? 'Coba 2 lantai atau kurangi ruang.' : 'Coba kurangi ruang atau carport.';
+                return `<p class="mt-3 font-medium text-red-800">Melebihi jatah lantai dasar sekitar ${m2(h.kurang)}. ${saran}</p>`;
+            }
+            return `<p class="mt-3 font-medium">✓ Muat di lahan ${m2(h.lahan)}.</p>`;
+        }
+
+        function hitung() {
+            // Carport double hanya bisa dipilih kalau lebarnya cukup
+            const lebar = Number(ambil('lebar').value), sempit = lebar > 0 && lebar < LEBAR_DOUBLE;
+            if (sempit && ambil('carport_double').checked) ambil('carport_single').checked = true;
+            ambil('carport_double').disabled = sempit;
+            document.querySelector('label[for="carport_double"]').style.opacity = sempit ? 0.4 : 1;
+            ambil('info-double').hidden = !sempit;
+
+            const p = paketAktif(), h = hitungLuas(), budget = nilaiBudget();
+            const reno = !!h.reno;
+            document.querySelectorAll('.khusus-baru').forEach(el => el.hidden = reno);
+            ambil('bagian-denah').hidden = !reno;
+            ambil('judul-lahan').textContent = reno ? 'Ukuran area yang mau diubah' : 'Ukuran lahan';
+            ambil('judul-ruang').textContent = reno ? 'Mau dijadikan apa?' : 'Kebutuhan ruang';
+            ambil('teks-pola').textContent = reno
+                ? 'Begini pembagian area renovasi Anda.'
+                : 'Setiap rumah kami mulai dari tiga bagian yang seimbang: hunian, carport, dan ruang terbuka. Ini pola untuk lahan Anda.';
+            ambil('daftar-tanya').innerHTML = TANYA[reno ? 'reno' : 'baru'].map((t, i) =>
+                `<button type="button" onclick="kirim(${i})" class="w-full text-left px-4 py-3 rounded-xl border border-sand bg-offwhite hover:border-oak text-sm text-matte transition-all">${t}</button>`).join('');
+            ambil('bar-kontak').style.display = 'none';
+            ambil('bagian-lahan').hidden = ambil('bagian-pola').hidden = !!h.interior;
+            RUANG.forEach((r, i) => {
+                ambil('ukuran-' + i).textContent = h.interior || h.adaLahan ? dimensi(r.ukuran[h.kelas]) + (muatDiArea(r, h) ? '' : ', tidak muat') : '';
+            });
+            if (!h.interior) tampilkanPola(h);
+            if (!h.siap) {
+                ambil('hasil').textContent =
+                    h.interior ? 'Tambahkan ruang yang ingin didesain.' :
+                    !h.adaLahan ? `Isi lebar dan panjang ${reno ? 'area' : 'lahan'} dulu.` :
+                    h.tersedia > 0 ? `Lahan ${m2(h.lahan)}. Setelah ruang terbuka ${h.persen}%${h.luasCarport ? ' dan carport' : ''}, ada sekitar ${m2(h.tersedia)} untuk hunian di lantai dasar. Sekarang tambahkan kebutuhan ruang.` :
+                    'Lahan tidak cukup untuk carport dan ruang terbuka ini. Coba ubah pilihannya.';
+                return;
+            }
+            const total = totalBiaya(p, h.total);
+            const kenaMinimum = total > p.harga * h.total;
+            let teks = `<p>${h.interior ? 'Total luas ruang' : reno ? 'Luas area renovasi' : 'Total luas bangunan'}</p>
+                <p class="font-serif text-3xl font-semibold">${m2(h.total)}</p>
+                ${h.interior || reno ? '' : `<p class="text-xs text-muted">Hunian ${m2(h.hunian)}${h.luasCarport ? ' + carport ' + m2(h.luasCarport) : ''}, dibulatkan. Sudah termasuk koridor dan dinding.</p>`}
+                <p class="mt-4">${p.nama} ${kenaMinimum ? '(biaya minimum per proyek)' : '× ' + rupiah(p.harga)}</p>
+                <p class="font-serif text-3xl font-semibold">${rupiah(total)}</p>
+                <p class="text-xs text-muted">Pengerjaan ${DURASI}.</p>
+                ${pesanLahan(h)}`;
+            if (budget > 0) {
+                teks += budget >= total
+                    ? '<p class="mt-3 font-medium">Budget Anda cukup untuk paket ini.</p>'
+                    : `<p class="mt-3 font-medium">Budget Anda ${rupiah(budget)}, selisih ${rupiah(total - budget)}. Kirim saja, nanti kita diskusikan lingkup yang pas.</p>`;
+            }
+            ambil('hasil').innerHTML = teks;
+            ambil('bar-harga').textContent = rupiah(total);
+            ambil('bar-kontak').style.display = '';
+            ambil('bar-kontak').classList.add('flex');
+        }
+
+        function kirim(nomorTanya) {
+            const p = paketAktif(), h = hitungLuas(), budget = nilaiBudget(), nama = ambil('nama').value.trim();
+            const pesan = [`Halo SALASATUN, saya ${nama ? nama + ', ' : ''}baru mencoba hitungan di web.`];
+            if (nomorTanya !== undefined) pesan.push('', '*' + TANYA[h.reno ? 'reno' : 'baru'][nomorTanya] + '*');
+            pesan.push('', '• Rencana: ' + (h.reno ? 'Renovasi / sisa lahan' : 'Bangun di lahan baru'), '• Paket: ' + p.nama);
+            if (h.adaLahan) pesan.push(`• ${h.reno ? 'Area' : 'Lahan'}: ${dimensi([h.lebar, h.panjang])} (${m2(h.lahan)})`);
+            if (h.adaLahan && !h.reno) pesan.push(
+                `• Lantai: ${h.lantai}`,
+                '• Carport: ' + { tidak: 'Tidak ada', single: 'Single ', double: 'Double ' }[terpilih('carport')] + (h.luasCarport ? dimensi(h.carport) : '')
+            );
+            if (h.adaLahan) pesan.push('• Sisa lahan: ' + (terpilih('taman') === 'ya' ? 'dengan taman' : 'tanpa taman'));
+            const daftar = RUANG.filter(r => r.jumlah).map(r => `${r.nama} ${r.jumlah}`).join(', ');
+            pesan.push('• Kebutuhan ruang: ' + (daftar || 'Belum ditentukan'));
+            if (h.siap) pesan.push('• Luas dihitung: ' + m2(h.total), '• Perkiraan biaya desain: ' + rupiah(totalBiaya(p, h.total)));
+            if (budget > 0) pesan.push('• Budget saya: ' + rupiah(budget));
+            if (h.reno && gambarDenah) pesan.push('', 'Denahnya saya kirim setelah pesan ini.');
+            window.open('https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(pesan.join('\n')), '_blank', 'noopener,noreferrer');
+        }
+
+        // ===== UKUR DARI DENAH: 2 titik untuk skala, lalu 2 sudut area =====
+        let gambarDenah = null, titik = [], skala = 0;
+
+        function bukaDenah(file) {
+            if (!file) return;
+            const gambar = new Image(), url = URL.createObjectURL(file);
+            gambar.onload = () => { URL.revokeObjectURL(url); gambarDenah = gambar; mulaiUkur(); };
+            gambar.onerror = () => {
+                URL.revokeObjectURL(url);
+                gambarDenah = null;
+                ambil('kanvas-denah').hidden = ambil('ulang-denah').hidden = true;
+                ambil('skala-denah').style.display = 'none';
+                ambil('langkah-denah').textContent = 'File ini tidak bisa dibuka. Pakai foto atau screenshot denah (JPG atau PNG).';
+            };
+            gambar.src = url;
+        }
+
+        function mulaiUkur() {
+            titik = []; skala = 0;
+            const kanvas = ambil('kanvas-denah'), kecil = Math.min(1, 1200 / Math.max(gambarDenah.width, gambarDenah.height));
+            kanvas.width = gambarDenah.width * kecil;
+            kanvas.height = gambarDenah.height * kecil;
+            kanvas.hidden = ambil('ulang-denah').hidden = false;
+            ambil('skala-denah').style.display = 'none';
+            ambil('langkah-denah').textContent = '1. Ketuk dua ujung dinding yang ukurannya Anda tahu.';
+            gambarKanvas();
+        }
+
+        function gambarKanvas() {
+            const kanvas = ambil('kanvas-denah'), k = kanvas.getContext('2d'), tebal = kanvas.width / 150;
+            k.drawImage(gambarDenah, 0, 0, kanvas.width, kanvas.height);
+            k.fillStyle = k.strokeStyle = '#C2410C';
+            k.lineWidth = tebal;
+            if (titik.length === 2) {
+                const [a, b] = titik;
+                if (skala) {
+                    k.globalAlpha = 0.3; k.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); k.globalAlpha = 1;
+                    k.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
+                } else {
+                    k.beginPath(); k.moveTo(a.x, a.y); k.lineTo(b.x, b.y); k.stroke();
+                }
+            }
+            titik.forEach(t => { k.beginPath(); k.arc(t.x, t.y, tebal * 2, 0, Math.PI * 2); k.fill(); });
+        }
+
+        function ketukDenah(e) {
+            const kanvas = ambil('kanvas-denah'), kotak = kanvas.getBoundingClientRect();
+            if (titik.length === 2) {
+                if (!skala) return;   // tunggu panjang dinding diisi
+                titik = [];           // ketuk lagi = pilih area baru
+            }
+            titik.push({ x: (e.clientX - kotak.left) * kanvas.width / kotak.width, y: (e.clientY - kotak.top) * kanvas.height / kotak.height });
+            gambarKanvas();
+            if (titik.length < 2) return;
+            const dx = Math.abs(titik[0].x - titik[1].x), dy = Math.abs(titik[0].y - titik[1].y);
+            if (!skala) {
+                ambil('langkah-denah').textContent = '2. Berapa meter panjang dinding itu?';
+                ambil('skala-denah').style.display = '';
+                ambil('panjang-dinding').focus();
+                return;
+            }
+            const bulat = angka => Math.max(0.1, Math.round(angka * 10) / 10);
+            ambil('lebar').value = bulat(dx / skala);
+            ambil('panjang').value = bulat(dy / skala);
+            ambil('langkah-denah').textContent = `✓ Area terukur sekitar ${dimensi([bulat(dx / skala), bulat(dy / skala)])}. Ketuk lagi untuk memilih area lain.`;
+            hitung();
+        }
+
+        function simpanSkala() {
+            const meter = Number(ambil('panjang-dinding').value);
+            const jarak = Math.hypot(titik[0].x - titik[1].x, titik[0].y - titik[1].y);
+            if (!(meter > 0) || jarak < 5) { ambil('panjang-dinding').focus(); return; }
+            skala = jarak / meter;
+            titik = [];
+            ambil('skala-denah').style.display = 'none';
+            ambil('langkah-denah').textContent = '3. Ketuk dua sudut berseberangan dari area yang mau diubah.';
+            gambarKanvas();
+        }
+
+        tampilkanPaket();
+        tampilkanRuang();
+        hitung();
+        // Hitung ulang kalau browser mengembalikan isian lama (tombol Back)
+        window.addEventListener('pageshow', hitung);
+    </script>
+</body>
+</html>
