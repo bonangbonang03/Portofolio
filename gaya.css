@@ -1,0 +1,17 @@
+/* Gaya bersama untuk semua halaman */
+body {
+    background-color: #FAF8F5;
+    color: #1F1E1C;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pilihan berbentuk tombol di kuesioner */
+.pill-input:checked + .pill-label {
+    background-color: #1F1E1C;
+    color: #FAF8F5;
+    border-color: #1F1E1C;
+}
+.pill-input:focus-visible + .pill-label {
+    outline: 2px solid #9C7A54;
+    outline-offset: 2px;
+}
